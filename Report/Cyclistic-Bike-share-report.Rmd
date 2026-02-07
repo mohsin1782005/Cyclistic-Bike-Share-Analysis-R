@@ -1,0 +1,125 @@
+---
+title: "Cyclistics Bike Share"
+author: "Mohsin"
+date: "2025-05-31"
+output:
+  pdf_document: default
+  html_document: default
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+# Introduction
+
+This case study analyzes Cyclistic bike-share data to uncover usage
+trends between casual riders and annual members. The goal is to derive
+insights that can help the company convert more casual riders into
+annual members. \# Step 1: Ask
+
+**Business Task**: Determine how Cyclistic can convert casual riders
+into annual members.
+
+# Step 2: Prepare
+
+Data was collected from monthly `.csv` files containing ride logs. These
+files were combined into a single dataframe `cyclistic_trips`. Each file
+had consistent column structure with ride details like `ride_id`,
+`started_at`, `ended_at`, `rideable_type`, and `member_casual`.
+
+```{r setup, include=FALSE}
+library(tidyverse)
+library(lubridate)
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r import-data}
+setwd("D:/Mohsin/DATA ANALYSIS/Cyclistic/Cyclistic Data Cvs")
+file_list <- list.files(pattern = "*.csv")
+cyclistic_trips <- file_list %>% lapply(read_csv) %>% bind_rows()
+```
+
+# Step 3: Process
+
+We cleaned the data by removing null values and negative ride durations,
+and added calculated columns.
+
+```{r clean-transform}
+cyclistic_trips <- cyclistic_trips %>%
+  mutate(ride_length = as.numeric(difftime(ended_at, started_at, units = "mins")),
+         day_of_week = wday(started_at, label = TRUE),
+         month = month(started_at, label = TRUE)) %>%
+  filter(!is.na(start_station_name), !is.na(end_station_name), ride_length > 0)
+```
+
+# Step 4: Analyze
+
+### Ride Length Summary
+
+```{r ride-summary}
+cyclistic_trips %>%
+  group_by(member_casual) %>%
+  summarise(avg_ride = mean(ride_length),
+            median_ride = median(ride_length),
+            max_ride = max(ride_length),
+            min_ride = min(ride_length))
+```
+
+### Rides by Day of Week
+
+```{r rides-by-day}
+cyclistic_trips %>%
+  group_by(member_casual, day_of_week) %>%
+  summarise(rides = n()) %>%
+  ggplot(aes(x = day_of_week, y = rides, fill = member_casual)) +
+  geom_col(position = "dodge") +
+  labs(title = "Rides by Day of Week", x = "Day", y = "Ride Count") +
+  theme_minimal()
+```
+
+### Average Ride Duration by Day
+
+```{r avg-duration-by-day}
+cyclistic_trips %>%
+  group_by(member_casual, day_of_week) %>%
+  summarise(avg_duration = mean(ride_length)) %>%
+  ggplot(aes(x = day_of_week, y = avg_duration, fill = member_casual)) +
+  geom_col(position = "dodge") +
+  labs(title = "Average Ride Duration by Day", x = "Day", y = "Minutes") +
+  theme_minimal()
+```
+
+# Step 5: Share
+
+### Key Findings
+
+-   Casual riders ride longer but less frequently.
+-   Members ride more consistently during the week.
+-   Casual riders prefer electric bikes.
+
+### Visuals
+
+D:/Mohsin/DATA ANALYSIS/Cyclistic/Members vs Casual riders.png
+D:/Mohsin/DATA ANALYSIS/Cyclistic/Rides by Day of Weak.png
+D:/Mohsin/DATA ANALYSIS/Cyclistic/Avg Ride By.png D:/Mohsin/DATA
+ANALYSIS/Cyclistic/Avg Ride By Day.png D:/Mohsin/DATA
+ANALYSIS/Cyclistic/Monthly Ride Trends.png D:/Mohsin/DATA
+ANALYSIS/Cyclistic/Bike Type.png
+
+# Step 6: Act
+
+### Recommendations
+
+1.  **Seasonal Discounts**: Offer discounts in summer to convert
+    high-activity casual riders.
+2.  **Commuter Benefits Campaign**: Emphasize cost savings and
+    convenience of weekday commuting with a membership.
+3.  **Electric Bike Membership Tier**: Create a membership tier focused
+    on electric bike access.
+
+### Conclusion
+
+The analysis reveals distinct behaviors between casual and member
+riders. With targeted campaigns and product adjustments, Cyclistic can
+effectively grow its member base and increase revenue.
