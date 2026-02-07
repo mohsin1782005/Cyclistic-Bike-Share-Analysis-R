@@ -21,7 +21,19 @@ This project analyzes 12 months of historical trip data from 'Cyclistic', a fict
 * **Peak Season:** Casual rider activity peaks in the summer months, providing a prime window for targeted digital marketing.
 
 ## 📷 Visualizations
-![Total Rides by User Type](Avg Ride By Day.png),(Avg Ride By.png),(Bike Type.png),(Members vs Casual riders.png),(Monthly Ride Trends.png),(Rides by Day of Weak.png)
+<details>
+  <details>
+<summary><b>Click here to view all 5 Visual Analysis Charts 📊</b></summary>
+<br>
+
+![Average Ride By Day](Avg%20Ride%20By%20Day.png)
+![Average Ride By Month](Avg%20Ride%20By.png)
+![Visual 3](Bike%Type.png)
+![Visual 4](Members%vs%Casual%riders.png)
+![Visual 5](Monthly%Ride%Trends.png)
+![Visual 6](Rides%by%Day%of%Weak.png)
+
+</details>
 
 ## 📁 Project Contents
 * [PDF Report](Cyclistic-Bike-share-report.pdf): A formal summary of the analysis.
